@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<!-- saved from url=(0073)file:///C:/Users/User/Documents/%E0%B9%81%E0%B8%99%E0%B8%81%E0%B8%B3.html -->
+<html lang="th"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<title>Vocab ฉบับยัยบ๊อง</title>
+
+<style>
+body{
+font-family:sans-serif;
+background:#fff0f6;
+margin:0;
+padding:20px;
+}
+.word{
+background:white;
+padding:15px;
+margin:10px 0;
+border-radius:10px;
+}
+input,button{
+padding:8px;
+margin:5px 0;
+width:100%;
+border-radius:8px;
+border:1px solid #ccc;
+}
+button{
+background:#ff66b2;
+color:white;
+cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<h1>Vocab ฉบับยัยบ๊อง 💖</h1>
+
+<h2>ค้นหาคำศัพท์</h2>
+<input type="text" id="search" placeholder="พิมพ์เพื่อค้นหา" onkeyup="searchWord()">
+
+<div id="list">
+<div class="word" style="display: block;">
+<b>มงลง</b><br>
+ความหมาย: ดีมาก โดดเด่นสุด ๆ<br>
+ตัวอย่าง: วันนี้แต่งตัวคือมงลงมากแม่
+</div>
+
+<div class="word" style="display: block;">
+<b>ปังมาก</b><br>
+ความหมาย: ดีมาก ประสบความสำเร็จ<br>
+ตัวอย่าง: โปรเจกต์นี้ปังมาก
+</div>
+
+<div class="word" style="display: block;">
+<b>ช็อตฟีล</b><br>
+ความหมาย: ทำให้บรรยากาศสะดุด<br>
+ตัวอย่าง: อย่าช็อตฟีลดิ
+</div>
+</div>
+
+<h2>เพิ่มคำศัพท์</h2>
+<input type="text" id="word" placeholder="คำศัพท์">
+<input type="text" id="meaning" placeholder="ความหมาย">
+<input type="text" id="example" placeholder="ตัวอย่าง">
+<button onclick="addWord()">เพิ่มคำศัพท์</button>
+
+<script>
+
+let data = JSON.parse(localStorage.getItem("vocab")) || [
+{word:"มงลง",meaning:"ดีมาก โดดเด่นสุด ๆ",example:"วันนี้แต่งตัวคือมงลงมากแม่"},
+{word:"ปังมาก",meaning:"ดีมาก ประสบความสำเร็จ",example:"โปรเจกต์นี้ปังมาก"},
+{word:"ช็อตฟีล",meaning:"ทำให้บรรยากาศสะดุด",example:"อย่าช็อตฟีลดิ"}
+];
+
+function save(){
+localStorage.setItem("vocab",JSON.stringify(data));
+}
+
+function show(){
+let html="";
+data.forEach(d=>{
+html+=`
+<div class="word">
+<b>${d.word}</b><br>
+ความหมาย: ${d.meaning}<br>
+ตัวอย่าง: ${d.example}
+</div>
+`;
+});
+document.getElementById("list").innerHTML=html;
+}
+
+function addWord(){
+let w=document.getElementById("word").value;
+let m=document.getElementById("meaning").value;
+let e=document.getElementById("example").value;
+if(w==="") return;
+data.push({word:w,meaning:m,example:e});
+save();
+show();
+document.getElementById("word").value="";
+document.getElementById("meaning").value="";
+document.getElementById("example").value="";
+}
+
+function searchWord(){
+let s=document.getElementById("search").value.toLowerCase();
+let cards=document.getElementsByClassName("word");
+for(let i=0;i<cards.length;i++){
+cards[i].style.display=
+cards[i].innerText.toLowerCase().includes(s)?"block":"none";
+}
+}
+
+show();
+
+</script>
+
+
+
+</body></html>
